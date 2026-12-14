@@ -104,12 +104,9 @@ public class OrderService {
         // Check stock for all products before reducing quantities
 
         for (int i = 0; i < items.size(); i++) {
-
             OrderItem item = items.get(i);
-
             Product product =
                     productRepository.findById(item.getProductId());
-
             if (product == null || !product.canOrder(item.getQty())) {
 
                 lastMessage = "Stock changed. Check the product quantities and submit the order again.";
@@ -118,14 +115,10 @@ public class OrderService {
         }
 
         // Reduce stock after all products have passed validation
-
         for (int i = 0; i < items.size(); i++) {
-
             OrderItem item = items.get(i);
-
             Product product =
                     productRepository.findById(item.getProductId());
-
             product.reduceStock(item.getQty());
 
             productRepository.update(product);
@@ -134,18 +127,13 @@ public class OrderService {
         // Register the customer notification observer
 
         order.addObserver(new CustomerNotificationObserver());
-
         orderRepository.add(order);
-
         order.notifyStatus();
-
         nextOrderNumber++;
-
         lastMessage = "Order placed successfully.";
 
         return order;
     }
-
     // Get the last operation message
 
     public String getLastMessage() {
@@ -179,14 +167,10 @@ public class OrderService {
         // Return the ordered quantities to stock
 
         ArrayList<OrderItem> items = order.getItems();
-
         for (int i = 0; i < items.size(); i++) {
-
             OrderItem item = items.get(i);
-
             Product product =
                     productRepository.findById(item.getProductId());
-
             if (product != null) {
 
                 product.restoreStock(item.getQty());
