@@ -8,14 +8,14 @@ import java.util.List;
 public class Order {
     private  String orderId;
     private  Customer customer;
-    private  List<OrderItem> items;
+    private  ArrayList<OrderItem> items;
     private  String deliveryDate;
     private  DeliveryTime deliveryTimeSlot;
     private OrderState state;
-    private  List<OrderObserver> observers;
+    private  ArrayList<OrderObserver> observers;
 
 
-    public Order(String orderId, Customer customer, List<OrderItem> items, String deliveryDate, DeliveryTime deliveryTimeSlot, OrderState state) {
+    public Order(String orderId, Customer customer, ArrayList<OrderItem> items, String deliveryDate, DeliveryTime deliveryTimeSlot, OrderState state) {
         this.orderId = orderId;
         this.customer = customer;
         this.items = new ArrayList<>();
@@ -45,8 +45,8 @@ public class Order {
         this.customer = customer;
     }
 
-    public List<OrderItem> getItems() {
-        List<OrderItem> copies = new ArrayList<>();
+    public ArrayList<OrderItem> getItems() {
+        ArrayList<OrderItem> copies = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
             copies.add(items.get(i).copy());
         }
@@ -79,16 +79,19 @@ public class Order {
     public OrderState getState() {
         return state;
     }
+    public OrderStatus getStatus() {
+        return state.getStatus();
+    }
 
     public void setState(OrderState state) {
         this.state = state;
     }
 
-    public List<OrderObserver> getObservers() {
+    public ArrayList<OrderObserver> getObservers() {
         return observers;
     }
 
-    public void setObservers(List<OrderObserver> observers) {
+    public void setObservers(ArrayList<OrderObserver> observers) {
         this.observers = observers;
     }
 
@@ -126,4 +129,6 @@ public class Order {
     public boolean cancel() {
         return state.cancel(this);
     }
+
+
 }

@@ -1,9 +1,8 @@
 package com.esoft.service;
 
-import com.esoft.model.Customer;
-import com.esoft.model.DeliveryTime;
-import com.esoft.model.Order;
-import com.esoft.model.Product;
+import com.esoft.model.*;
+import com.esoft.patterns.builder.DeliveryOrderBuilder;
+import com.esoft.patterns.observer.CustomerNotificationObserver;
 import com.esoft.repository.CustomerRepository;
 import com.esoft.repository.OrderRepository;
 import com.esoft.repository.ProductRepository;
@@ -111,7 +110,7 @@ public class OrderService {
             Product product =
                     productRepository.findById(item.getProductId());
 
-            if (product == null || !product.canOrder(item.getQuantity())) {
+            if (product == null || !product.canOrder(item.getQty())) {
 
                 lastMessage = "Stock changed. Check the product quantities and submit the order again.";
                 return null;
@@ -127,7 +126,7 @@ public class OrderService {
             Product product =
                     productRepository.findById(item.getProductId());
 
-            product.reduceStock(item.getQuantity());
+            product.reduceStock(item.getQty());
 
             productRepository.update(product);
         }
@@ -138,7 +137,7 @@ public class OrderService {
 
         orderRepository.add(order);
 
-        order.notifyCurrentStatus();
+        order.notifyStatus();
 
         nextOrderNumber++;
 
@@ -190,7 +189,7 @@ public class OrderService {
 
             if (product != null) {
 
-                product.restoreStock(item.getQuantity());
+                product.restoreStock(item.getQty());
 
                 productRepository.update(product);
             }

@@ -4,8 +4,6 @@ import com.esoft.model.Order;
 import com.esoft.model.OrderStatus;
 
 public class PlacedState implements OrderState {
-    @Override
-    public OrderStatus getStatus() { return OrderStatus.PLACED; }
 
     @Override
     public boolean dispatch(Order order) {
@@ -20,5 +18,9 @@ public class PlacedState implements OrderState {
     public boolean cancel(Order order) {
         order.changeState(new CancelledState());
         return true;
+    }
+    @Override
+    public OrderStatus getStatus() {
+        return OrderStatus.PLACED;
     }
 }

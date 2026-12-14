@@ -8,4 +8,5 @@ public interface OrderState {
     boolean dispatch(Order order);
     boolean deliver(Order order);
     boolean cancel(Order order);
+
 }
